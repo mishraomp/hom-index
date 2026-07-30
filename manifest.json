@@ -1,0 +1,64 @@
+{
+  "manifest_version": "0.2",
+  "name": "home-inventory-mcp-server",
+  "display_name": "Home Inventory",
+  "version": "0.1.0",
+  "description": "Add, update, remove, and look up household items by name and location — voice-first, no typing.",
+  "author": {
+    "name": "Omprakash Mishra"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "dist/mcp/server.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/mcp/server.js"
+      ],
+      "env": {
+        "PGHOST": "${user_config.pg_host}",
+        "PGPORT": "${user_config.pg_port}",
+        "PGUSER": "${user_config.pg_user}",
+        "PGPASSWORD": "${user_config.pg_password}",
+        "PGDATABASE": "${user_config.pg_database}"
+      }
+    }
+  },
+  "user_config": {
+    "pg_host": {
+      "type": "string",
+      "title": "Postgres Host",
+      "description": "Matches PGHOST in this project's .env",
+      "default": "localhost",
+      "required": true
+    },
+    "pg_port": {
+      "type": "string",
+      "title": "Postgres Port",
+      "description": "Matches PGPORT in this project's .env",
+      "default": "5433",
+      "required": true
+    },
+    "pg_user": {
+      "type": "string",
+      "title": "Postgres User",
+      "description": "Matches PGUSER in this project's .env",
+      "default": "homeinventory",
+      "required": true
+    },
+    "pg_password": {
+      "type": "string",
+      "title": "Postgres Password",
+      "description": "Must exactly match POSTGRES_PASSWORD in this project's .env",
+      "sensitive": true,
+      "required": true
+    },
+    "pg_database": {
+      "type": "string",
+      "title": "Postgres Database",
+      "description": "Matches PGDATABASE in this project's .env",
+      "default": "homeinventory",
+      "required": true
+    }
+  }
+}
