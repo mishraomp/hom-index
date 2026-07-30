@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+data/photos/*
+!data/photos/.gitkeep
+*.log
+*.mcpb
+secrets/
+.tokensave
+.copilot-memory
+.claude
+.codebase-memory
